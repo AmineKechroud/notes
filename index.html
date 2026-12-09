@@ -16,6 +16,8 @@
   .lock-row{display:flex;gap:8px}
   .lock-row input{flex:1;min-width:0;height:46px;font:inherit;font-size:16px;padding:0 14px;border-radius:10px;border:1px solid #3a3a42;background:#222227;color:#f0f0f2;outline:none}
   .lock-row input:focus-visible{border-color:#8a8a95;box-shadow:0 0 0 3px rgba(138,138,149,.25)}
+  .secret{-webkit-text-security:disc}
+  .secret.shown{-webkit-text-security:none}
   .lock-show{height:46px;padding:0 12px;border-radius:10px;border:1px solid #3a3a42;background:transparent;color:#b5b5bd;font:inherit;font-size:14px;cursor:pointer}
   .lock-go{width:100%;height:46px;margin-top:10px;border:0;border-radius:10px;background:#e8e8ea;color:#17171a;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
   .lock-go[disabled]{opacity:.6;cursor:default}
@@ -32,7 +34,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
     <p class="lock-title">ملاحظات</p>
     <div class="lock-row">
-      <input id="pw" type="password" placeholder="كلمة السر" aria-label="كلمة السر" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" dir="auto">
+      <input id="pw" type="text" class="secret" name="q" lang="ar" inputmode="text" placeholder="كلمة السر" aria-label="كلمة السر" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" dir="auto">
       <button class="lock-show" id="pw-show" type="button">إظهار</button>
     </div>
     <button class="lock-go" id="go" type="submit">فتح</button>
@@ -55,9 +57,11 @@
   const go = document.getElementById("go");
   const showBtn = document.getElementById("pw-show");
 
+  // A text field (not type=password) so phones let her switch to the Arabic keyboard;
+  // the dots come from CSS instead.
+  if (!(window.CSS && CSS.supports && CSS.supports("-webkit-text-security", "disc"))) showBtn.hidden = true;
   showBtn.addEventListener("click", () => {
-    const show = pw.type === "password";
-    pw.type = show ? "text" : "password";
+    const show = pw.classList.toggle("shown");
     showBtn.textContent = show ? "إخفاء" : "إظهار";
     pw.focus();
   });
